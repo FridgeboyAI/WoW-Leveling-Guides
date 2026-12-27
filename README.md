@@ -20,7 +20,7 @@ Choose a race, a class and a specialisation on the start page. There are 23 buil
 | Warlock | Affliction, Demonology |
 | Druid | Feral, Balance |
 
-Every build has talents, spells, weapons, enchants, class quests and tips by level. The Spirit Warrior also has gear for every slot and a [full planner](https://fridgeboyai.github.io/WoW-Leveling-Guides/spirit-warrior/planner.html).
+Every build has talents, spells, weapons, armour for every slot, enchants, class quests and tips by level. The Spirit Warrior also has a [full planner](https://fridgeboyai.github.io/WoW-Leveling-Guides/spirit-warrior/planner.html).
 
 Each race has the route of its own starting zone, followed by one shared route for the Horde or the Alliance. Every route comes in four versions: alone or in a group of three, with or without dungeons. Progress, level and the items you ticked are saved in your own browser, separately for each character.
 
@@ -42,6 +42,7 @@ python3 -m http.server 8000
 
 - `guide/list.js`: races, classes and builds
 - `guide/builds/`: one file per build
+- `guide/armour/`: armour per slot, for each build and route
 - `guide/routes/`: eight routes, with the race or class on the steps that need one
 - `maps/`: map pictures by the game's map number
 
