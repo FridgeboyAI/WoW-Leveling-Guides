@@ -64,7 +64,7 @@ p{margin:0}button,select,input{font:inherit;color:inherit}button{cursor:pointer}
 .r:has(.got){grid-template-columns:82px minmax(0,1fr) 32px}.r.lv:has(.got){grid-template-columns:34px minmax(0,1fr) 32px}
 .got{position:relative;width:30px;height:30px;margin:-2px 0;border:2px solid var(--line);border-radius:50%;background:none;color:var(--mute);display:grid;place-items:center;padding:0;font:700 15px/1 Figtree,sans-serif}
 .got::after{content:"";position:absolute;inset:-7px -9px}.got:hover{border-color:var(--ink);color:var(--ink)}.got[aria-pressed=true]{background:#1c7a3d;border-color:#1c7a3d;color:#fff}
-.r.s,.r.s:has(.got){grid-template-columns:64px minmax(0,1fr) 32px}.r.s{column-gap:8px}.r.have{opacity:.6}.more{display:block;width:100%;min-height:44px;border:0;background:none;color:var(--mute);text-align:left;padding:6px 14px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.r.s{grid-template-columns:64px minmax(0,1fr)}.r.s:has(.got){grid-template-columns:64px minmax(0,1fr) 32px}.r.s{column-gap:8px}.r.have{opacity:.6}.more{display:block;width:100%;min-height:44px;border:0;background:none;color:var(--mute);text-align:left;padding:6px 14px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .r.h{display:block;font-weight:700;padding-top:12px}
 .tip{display:inline-flex;align-items:center;gap:7px;max-width:100%;min-height:26px;border:0;background:none;padding:0;text-align:left;font-weight:600;cursor:help}
 .tip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.q2{color:var(--q2)}.q3{color:var(--q3)}.q4{color:var(--q4)}
@@ -95,6 +95,24 @@ p{margin:0}button,select,input{font:inherit;color:inherit}button{cursor:pointer}
 #q{flex:none;height:44px;margin:8px 14px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px}
 @media(max-height:760px),(max-width:480px){#foc{padding-block:8px 7px}#foc .n,#foc .w{font-size:14px;line-height:1.32}.tabs button{font-size:14px;padding:0 3px}#nav{padding-block:6px}#nav button{height:46px}}
 
+#side{display:flex;flex-direction:column;gap:1px;min-height:0}#side>div{flex:1 1 0;display:flex;gap:1px;min-height:0}#side .cell{flex:1 1 0}
+.x{flex:none;width:40px;height:44px;border:0;background:none;color:var(--mute);font-size:24px;line-height:1}.x:hover{color:var(--ink)}
+#pick{left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:12px;max-width:calc(100% - 16px)}
+#pick button{min-height:44px;border:0;border-radius:8px;background:none;color:#d5e6e3;padding:0 14px;font-size:16px;white-space:nowrap}#pick button:hover{background:#ffffff1f}#pick button[aria-pressed=true]{background:#1f7d7c;color:#fff;font-weight:700}
+@media(max-width:1300px) and (orientation:landscape){#pick button{padding:0 9px;font-size:15px}}
+.xt{display:none}.one .xt,.tight .xt{display:none!important}
+.roomy .xt{display:block;color:var(--ink)}
+.roomy .hd{min-height:58px}.roomy .hd h2{font-size:27px}.roomy .tabs button{font-size:18px;min-height:57px}
+.roomy .list{font-size:18px}.roomy .r{padding:11px 20px;column-gap:16px;grid-template-columns:112px minmax(0,1fr)}.roomy .r:has(.got){grid-template-columns:112px minmax(0,1fr) 40px}
+.roomy .r.s{grid-template-columns:86px minmax(0,1fr)}.roomy .r.s:has(.got){grid-template-columns:86px minmax(0,1fr) 40px}.roomy .r.lv,.roomy .r.lv:has(.got){grid-template-columns:44px minmax(0,1fr) 40px}
+.roomy .r>span:first-child{font-size:16px;line-height:34px}.roomy .r .num{font-size:28px;line-height:34px}.roomy .sub{font-size:16px;line-height:1.4;margin-top:3px}
+.roomy .ic{--s:34px}.roomy .tip{gap:10px;min-height:34px}.roomy .got{width:36px;height:36px}.roomy .top{min-height:34px}.roomy .must{font-size:14px}
+.roomy .r.h{padding-top:18px}.roomy .sp{padding:12px 20px;grid-template-columns:38px minmax(0,1fr)}.roomy .sp .num{font-size:27px}.roomy #q{margin:14px 20px;height:52px;font-size:18px}
+.roomy #foc{padding:20px 20px 16px}.roomy #foc .k,.roomy #foc .at{font-size:17px}.roomy #foc h2{font-size:42px;margin:10px 0 6px}.roomy #foc .n,.roomy #foc .w,.roomy #foc .mute{font-size:18px}
+.roomy .st{min-height:52px;padding-inline:20px;gap:12px;grid-template-columns:26px 28px minmax(0,1fr) auto}.roomy .g{width:28px;height:28px}.roomy .st>i,.roomy .st small{font-size:16px}.roomy .nh{padding:20px 20px 6px;font-size:17px}
+.roomy #nav{padding:14px 20px}.roomy #nav button{height:62px;font-size:19px}.roomy #nav #nx{font-size:22px}.roomy .pg{font-size:17px}
+.grow{display:flex;flex-direction:column}.grow>*{flex:1 0 auto;max-height:92px;align-content:center}.roomy .grow>*{max-height:128px}.grow>.r.h,.grow>.more{flex-grow:0;align-content:end}
+
 #map{position:relative;overflow:hidden;background:#29332c;min-height:0}
 #world{position:absolute}
 #world img,#world svg{position:absolute;inset:0;width:100%;height:100%;display:block}#world svg{overflow:visible}
@@ -112,7 +130,7 @@ p{margin:0}button,select,input{font:inherit;color:inherit}button{cursor:pointer}
 #card>b{font-size:16px}#card div{display:flex;justify-content:space-between;gap:26px}#card p{margin-top:7px;padding-top:7px;border-top:1px solid #33405f}
 #card .q2,#card .g1{color:#1eff00}#card .q3{color:#5aa6ff}#card .q4{color:#c57aff}#card .y{color:#ffd100}#card .m{color:#b9c2d6}
 </style>
-<main id="main"><div id="map"><div id="world"></div><div class="pl" id="zn"></div><button class="pl" id="zo" aria-pressed="false">Whole zone</button></div></main>
+<main id="main"><div id="map"><div id="world"></div><div class="pl" id="zn"></div><button class="pl" id="zo" aria-pressed="false">Whole zone</button><div class="pl" id="pick" role="group" aria-label="Panels to show" hidden></div></div></main>
 <div id="card" role="tooltip" hidden></div>
 <script src="data.js"></script>
 <script>
@@ -153,7 +171,7 @@ const P={
  route:{t:'Route'},
  gear:{t:'Gear',f(){const L=S.lv,f=[...F].reverse().find(x=>L>=x[0]);
   return SL.filter(s=>s[0]!='Shield'||S.b=='s').map(([s,z])=>{const c=G.filter(g=>g[2]==s&&g[0]<=L&&g[6]>=L&&(!g[7]||g[7]==S.b)).sort((a,b)=>RK[b[5]]-RK[a[5]]||b[0]-a[0]);
-   const o=c[0]&&!has(c[0][1])&&c.find(x=>has(x[1]));return c[0]?row(s,it(c[0][1])+(has(c[0][1])?'':must(c[0][5])),(o?`You have ${o[1]}. Better: `:'')+c[0][4]+(!o&&c[1]&&!has(c[0][1])?'. Or: '+c[1][1]:''),'s',c[0][1]):row(s,`<span class="mute">${z&&f&&f[z]?`Boar or Whale, ${f[z]} Spirit`:s=='Weapon'?'Highest damage you can find':s=='Trinkets'?'Nothing needed yet':'Any upgrade'}</span>`,'','s')})}},
+   const o=c[0]&&!has(c[0][1])&&c.find(x=>has(x[1]));return c[0]?row(s,it(c[0][1])+(has(c[0][1])?'':must(c[0][5])),(o?`You have ${o[1]}. Better: `:'')+c[0][4]+(!o&&c[1]&&!has(c[0][1])?'. Or: '+c[1][1]:'')+`<span class="xt">${c[0][3]}</span>`,'s',c[0][1]):row(s,`<span class="mute">${z&&f&&f[z]?`Boar or Whale, ${f[z]} Spirit`:s=='Weapon'?'Highest damage you can find':s=='Trinkets'?'Nothing needed yet':'Any upgrade'}</span>`,'','s')})}},
  level:{t:'Level',f(){const L=S.lv,b=B.find(x=>L>=x[0]&&L<=x[1]),t=T.find(x=>L>=x[0]&&L<=x[1]),u=t&&T[T.indexOf(t)+1],k=[...K].reverse().find(x=>x[0]<=L),ds=D.filter(x=>x[0]<=L&&x[0]>L-8);
   return[row('Aim',b[3]),t?row('Talent',tal(t[2],L-t[0]+1),`Point ${L-t[0]+1} of ${t[3]}${u?`. Then ${u[2]} from ${u[0]}`:''}`):row('Talent','<span class="mute">Starts at level 10</span>'),
    row('Trained',k[1],`From level ${k[0]}`),...Q.filter(x=>x[0]<=L&&x[0]>L-10).map(x=>row('Class quest',`<b>${x[1]}</b>`,x[2])),
@@ -179,23 +197,33 @@ const P={
 };
 const ORDER=['gear','level','stops','ahead','upg'];
 
-// ---- how many panels fit: columns and rows beside or under the map
-function layout(){const m=$('main'),W=m.clientWidth,H=m.clientHeight,wide=W>H&&W>=700;let c,r,t;
-  if(wide){const a=W>1700?400:W<900?Math.round(W*.43):360,mm=Math.max(430,H*.85);c=clamp(Math.floor((W-a-mm)/310),0,5);r=H>=1080&&W<a+1800+H*1.6?2:1;c=Math.min(c,Math.ceil(ORDER.length/r));
-    const w=clamp((W-a-mm)/Math.max(1,c),310,W>2600?430:370);
-    m.style.gridTemplateColumns=`${a}px minmax(0,1fr)${c?` repeat(${c},${Math.floor(w)}px)`:''}`;m.style.gridTemplateRows=`repeat(${r},minmax(0,1fr))`;t=c*r;
-    $('map').style.gridArea=`1/2/${r+1}/3`}
-  else{c=Math.max(1,Math.floor(W/330));const h=Math.round(H*(H<560?.27:H>1200?.4:.33));r=c>1?clamp(Math.floor((H-h)/430),1,Math.ceil(6/c)):1;t=c*r-1;
-    m.style.gridTemplateColumns=`repeat(${c},minmax(0,1fr))`;m.style.gridTemplateRows=`${h}px repeat(${r},minmax(0,1fr))`;$('map').style.gridArea=`1/1/2/${c+1}`}
-  m.querySelectorAll('.cell').forEach(e=>e.remove());cells=[];
-  t=Math.min(t,ORDER.length);one=t==0;
-  const add=(ids,key)=>{const e=document.createElement('section');e.className='cell';if(!ids.includes(S.tab[key]))S.tab[key]=ids[0];
-    if(key=='main'&&wide)e.style.gridArea=`1/1/${r+1}/2`;
-    e.innerHTML=`<div class="hd">${ids.length>1?`<div class="tabs" role="tablist">${ids.map(i=>`<button role="tab" data-tab="${i}">${P[i].t}</button>`).join('')}</div>`:`<h2></h2>`}${ids.length>1?'':'<div class="pg"></div>'}</div><div class="body"></div>${ids.length>1?'<div class="pg ft"></div>':''}`;m.append(e);cells.push({e,ids,key})};
-  add(one?['route',...ORDER]:['route'],'main');
-  for(let i=0;i<t;i++)add(i==t-1?ORDER.slice(i):[ORDER[i]],'c'+i);
-  if(wide&&r==2&&c==3)cells.find(x=>x.ids[0]=='stops').e.style.gridArea='1/5/3/6';
+// ---- layout: the map, the steps, and the panels the player opened. On a phone everything is a tab in one panel.
+let shown=[],cap=0;
+// the best way to divide a space of w by h over n panels: how many beside each other. A last row with fewer panels gets wider ones.
+const split=(n,w,h,cost=()=>0)=>{let b=0,q=-1e9;for(let c=1;c<=Math.min(n,Math.max(1,Math.floor(w/310)));c++){const y=h/Math.ceil(n/c);if(y<300)continue;const v=cost(c)+Math.min(1.25,y/620);if(v>q){q=v;b=c}}return b};
+function layout(){const m=$('main'),W=m.clientWidth,H=m.clientHeight,wide=W>H&&W>=700;let side,cols=0,w,h,n,cost;
+  m.querySelectorAll('.cell,#side').forEach(e=>e.remove());cells=[];
+  const add=(to,ids,key)=>{const e=document.createElement('section');e.className='cell';if(!ids.includes(S.tab[key]))S.tab[key]=ids[0];
+    e.innerHTML=`<div class="hd">${ids.length>1?`<div class="tabs" role="tablist">${ids.map(i=>`<button role="tab" data-tab="${i}">${P[i].t}</button>`).join('')}</div>`:`<h2></h2><div class="pg"></div>${key=='main'?'':`<button class="x" data-panel="${ids[0]}" aria-label="Close ${P[ids[0]].t}">×</button>`}`}</div><div class="body"></div>${ids.length>1?'<div class="pg ft"></div>':''}`;to.append(e);cells.push({e,ids,key});return e};
+  const a=W>1700?400:W<900?Math.round(W*.43):360,mm=Math.max(430,H*.85);
+  one=wide?W-a-430<310:W<660;
+  const mapH=wide?H:Math.round(H*(H<560?.27:H>1200?.4:.33));
+  if(!one){
+    if(wide){w=W-a-430;h=H;cost=c=>-Math.max(0,mm-(W-a-c*310))/H*.8;n=Math.max(1,Math.floor((W-a-mm)/310))*(H>=1200?2:1)}
+    else{w=Math.round(W*.53);h=H-mapH;n=Math.max(1,Math.floor(h/620))}
+    cap=Math.min(5,Math.max(1,Math.floor(w/310))*Math.max(1,Math.floor(h/300)));
+    shown=(S.open||ORDER.slice(0,Math.min(n,cap))).slice(-cap);cols=shown.length?split(shown.length,w,h,cost)||1:0}
+  const pan=cols?(wide?cols*clamp((W-a-mm)/cols,310,W>2600?430:370):w):0;
+  if(wide){m.style.gridTemplateColumns=`${a}px minmax(0,1fr)${pan?` ${Math.floor(pan)}px`:''}`;m.style.gridTemplateRows='minmax(0,1fr)';$('map').style.gridArea='1/2'}
+  else{m.style.gridTemplateColumns=pan?`minmax(0,1fr) ${pan}px`:'minmax(0,1fr)';m.style.gridTemplateRows=`${mapH}px minmax(0,1fr)`;$('map').style.gridArea=`1/1/2/${pan?3:2}`}
+  add(m,one?['route',...ORDER]:['route'],'main').style.gridArea=wide?'1/1':'2/1';
+  if(cols){side=document.createElement('div');side.id='side';side.style.gridArea=wide?'1/3':'2/2';m.append(side);const v=ORDER.filter(i=>shown.includes(i));
+    for(let i=0;i<v.length;i+=cols){const l=document.createElement('div');side.append(l);v.slice(i,i+cols).forEach(id=>add(l,[id],'p-'+id))}}
+  $('pick').hidden=one;$('pick').innerHTML=ORDER.map(i=>`<button data-panel="${i}" aria-pressed="${shown.includes(i)}">${P[i].t}</button>`).join('');
+  // a big panel gets bigger type and more air
+  for(const x of cells)x.e.classList.toggle('roomy',x.e.clientWidth>=470&&x.e.clientHeight>=780);
   paint()}
+const panel=id=>{S.open=shown.includes(id)?shown.filter(x=>x!=id):[...shown,id].slice(-cap);layout();save();$('pick').querySelector(`[data-panel=${id}]`).focus({preventScroll:true})};
 
 function paint(){if(!R.length)return;for(const c of cells){const id=c.ids.length>1?S.tab[c.key]:c.ids[0],b=c.e.querySelector('.body'),h=c.e.querySelector('h2');c.id=id;
     c.e.querySelectorAll('[data-tab]').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab==id));
@@ -215,6 +243,7 @@ function routeBody(b){const g=stop(),s=step(),q=brief(s),n=notes(s),k=KIND[s[0]]
   <div id="nav"><button id="bk"${S.p+S.g+S.s?'':' disabled'}>Back</button><button id="nx"${last?' disabled':''}>${last?'You made it to 60':S.s<g[2].length-1?'Next step':S.g<l[4].length-1?'Next stop':'Next part'}</button></div>`}
 
 // ---- lists never scroll: tighter first, then pages
+const big=c=>c.e.classList.contains('roomy');
 function fit(c,cur){const box=c.e.querySelector('.list'),pg=c.e.querySelector('.pg'),k=c.id,route=k=='route',tabs=c.ids.length>1;if(!box)return;
   box.querySelectorAll('.nh,.nxt').forEach(x=>x.remove());const X=[...box.children];pg.innerHTML='';X.forEach(x=>x.hidden=false);
   if(route){const f=$('foc');f.classList.remove('sm');if(box.clientHeight<40)f.classList.add('sm')}
@@ -227,10 +256,11 @@ function fit(c,cur){const box=c.e.querySelector('.list'),pg=c.e.querySelector('.
   q.i=clamp(q.i,0,pages.length-1);X.forEach((x,i)=>x.hidden=!pages[q.i].includes(i)||hs[i]>H);
   if(pages.length>1&&!(route&&tabs))pg.innerHTML=`<button data-pg="-1" aria-label="Previous page"${q.i?'':' disabled'}>‹</button>${q.i+1}/${pages.length}<button data-pg="1" aria-label="Next page"${q.i<pages.length-1?'':' disabled'}>›</button>`;
   else if(route&&!tabs)pg.innerHTML=`<span style="padding-right:8px">Stop ${S.g+1} of ${part()[4].length}</span>`;
+  if((big(c)||H>560)&&!route)box.classList.add('grow');
   // spare room under the steps: what comes after this stop
-  if(route&&pages.length==1){let left=H-hs.reduce((a,b)=>a+b,0),p=S.p,g=S.g;for(let n=0;n<12&&left>84;n++){if(++g>=R[p][4].length){p++;g=0;if(p>=R.length)break}
+  if(route&&pages.length==1){let left=H-hs.reduce((a,b)=>a+b,0),p=S.p,g=S.g;const rh=box.querySelector('.st').offsetHeight+1;for(let n=0;n<12&&left>rh*2.3;n++){if(++g>=R[p][4].length){p++;g=0;if(p>=R.length)break}
     const t=R[p][4][g];box.insertAdjacentHTML('beforeend',`<div class="nh">${p>S.p&&!g?esc(R[p][0])+': ':'Then: '}${esc(t[0])}</div>`);left-=box.lastChild.offsetHeight;
-    for(let j=0;j<t[2].length&&left>41;j++){const x=t[2][j],m=notes(x).t;box.insertAdjacentHTML('beforeend',`<button class="st nxt" data-go="${p},${g},${j}"><i>${j+1}</i><span class="g k-${x[0]}">${KIND[x[0]][0]}</span><span>${esc(brief(x).n)}</span><small>${m}</small></button>`);left-=box.lastChild.offsetHeight}}}}
+    for(let j=0;j<t[2].length&&left>=rh;j++){const x=t[2][j],m=notes(x).t;box.insertAdjacentHTML('beforeend',`<button class="st nxt" data-go="${p},${g},${j}"><i>${j+1}</i><span class="g k-${x[0]}">${KIND[x[0]][0]}</span><span>${esc(brief(x).n)}</span><small>${m}</small></button>`);left-=box.lastChild.offsetHeight}}}}
 
 // ---- map
 function draw(){if(!R.length)return;const m=$('map'),pw=m.clientWidth,ph=m.clientHeight,s=step(),id=s[5]||part()[1],w=$('world');if(!pw)return;
@@ -278,6 +308,7 @@ $('ov').onclick=()=>swap(()=>S.v=S.v=='solo'?'group':'solo');$('od').onclick=()=
 $('zo').onclick=()=>{whole=!whole;draw()};
 $('main').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const c=cells.find(c=>c.e.contains(t));
   if(t.dataset.go){const f=find;find='';go(...t.dataset.go.split(',').map(Number));if(f&&$('q'))$('q').value=''}
+  else if(t.dataset.panel)panel(t.dataset.panel);
   else if(t.dataset.tab){S.tab[c.key]=t.dataset.tab;all();c.e.querySelector(`[data-tab=${t.dataset.tab}]`).focus()}
   else if(t.dataset.got){const k=t.dataset.got;S.got=has(k)?S.got.filter(x=>x!=k):[...S.got,k];hide();all();[...c.e.querySelectorAll('.got')].find(b=>b.dataset.got==k&&!b.closest('[hidden]'))?.focus()}
   else if(t.dataset.seen){seen=!seen;paint();c.e.querySelector('.more')?.focus()}
