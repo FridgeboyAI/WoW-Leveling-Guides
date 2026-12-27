@@ -6,11 +6,25 @@ Step-by-step leveling guides for World of Warcraft Forever.
 
 ## Guides
 
-| Guide | Side | Levels | Pages |
-|---|---|---|---|
-| Troll Spirit Warrior | Horde | 1–60 | [One screen](https://fridgeboyai.github.io/WoW-Leveling-Guides/spirit-warrior/), [full planner](https://fridgeboyai.github.io/WoW-Leveling-Guides/spirit-warrior/planner.html) |
+Choose a race, a class and a specialisation on the start page. There are 23 builds for all nine classes:
 
-Each route comes in four versions: alone or in a group of three, with or without dungeons. Progress, level and the items you ticked are saved in your own browser.
+| Class | Builds |
+|---|---|
+| Warrior | Spirit (Horde), Arms, Fury, Protection |
+| Paladin | Retribution, Protection |
+| Hunter | Beast Mastery, Marksmanship, Survival |
+| Rogue | Combat, Subtlety, Assassination |
+| Priest | Shadow, Discipline |
+| Shaman | Enhancement, Elemental |
+| Mage | Frost, Frost for groups of enemies, Arcane |
+| Warlock | Affliction, Demonology |
+| Druid | Feral, Balance |
+
+Every build has talents, spells, weapons, enchants, class quests and tips by level. The Spirit Warrior also has gear for every slot and a [full planner](https://fridgeboyai.github.io/WoW-Leveling-Guides/spirit-warrior/planner.html).
+
+Each race has the route of its own starting zone, followed by one shared route for the Horde or the Alliance. Every route comes in four versions: alone or in a group of three, with or without dungeons. Progress, level and the items you ticked are saved in your own browser, separately for each character.
+
+You can link to one guide directly, for example `guide/#undead-mage-frost`.
 
 ## Good to know
 
@@ -26,7 +40,10 @@ It is a plain website without a build step. Serve the folder and open it:
 python3 -m http.server 8000
 ```
 
-To add a guide, give it a folder of its own and link it in `index.html`.
+- `guide/list.js`: races, classes and builds
+- `guide/builds/`: one file per build
+- `guide/routes/`: eight routes, with the race or class on the steps that need one
+- `maps/`: map pictures by the game's map number
 
 ## Credits
 

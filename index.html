@@ -2,24 +2,49 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WoW Forever leveling guides</title>
-<meta name="description" content="Step-by-step leveling guides for World of Warcraft Forever, with maps, gear and talents.">
-<meta property="og:title" content="WoW Forever leveling guides"><meta property="og:description" content="Step-by-step leveling guides for World of Warcraft Forever, with maps, gear and talents."><meta property="og:type" content="website"><meta property="og:url" content="https://fridgeboyai.github.io/WoW-Leveling-Guides/"><meta property="og:image" content="https://fridgeboyai.github.io/WoW-Leveling-Guides/spirit-warrior/preview.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Step-by-step leveling guides for World of Warcraft Forever. Choose your race, class and build and get your own route, maps, weapons and talents.">
+<meta property="og:title" content="WoW Forever leveling guides"><meta property="og:description" content="Step-by-step leveling guides for World of Warcraft Forever. Choose your race, class and build and get your own route, maps, weapons and talents."><meta property="og:type" content="website"><meta property="og:url" content="https://fridgeboyai.github.io/WoW-Leveling-Guides/"><meta property="og:image" content="https://fridgeboyai.github.io/WoW-Leveling-Guides/preview.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Londrina+Solid:wght@400;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#062123);--ink:light-dark(#0a2627,#e9f5f2);--mute:light-dark(#4a6364,#a3bfbd);--line:light-dark(#b9d6d2,#22504f)}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif}
-h1,h2{font-family:"Londrina Solid",Impact,sans-serif;font-weight:900;line-height:1.05;margin:0}h1{font-size:clamp(36px,6vw,64px)}h2{font-size:clamp(30px,4vw,44px)}
-p{margin:.5em 0;max-width:62ch}a{color:inherit}.in{max-width:1180px;margin:auto;padding:0 max(4vw,16px)}
-header{background:#0b5d5e;color:#fff;padding:clamp(28px,5vw,64px) 0}
-.g{position:relative;min-height:min(560px,70vh);display:flex;align-items:end;background:#29332c url(spirit-warrior/bg-1413.jpg) 40% 45%/cover;color:#fff}
-.g .in{width:100%;margin:0 auto}.box{background:#062123eb;border-radius:14px 14px 0 0;padding:clamp(20px,3vw,34px);max-width:680px}
-.b{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.b a{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid #ffffff66}.b a:first-child{background:#ff5a3c;border-color:#ff5a3c;color:#210500}.b a:hover{filter:brightness(1.12)}
-:focus-visible{outline:3px solid #ff8468;outline-offset:3px}footer{padding:34px 0 44px;color:var(--mute);font-size:15px}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#062123);--ink:light-dark(#0a2627,#e9f5f2);--mute:light-dark(#4a6364,#a3bfbd);--wash:light-dark(#dff1ee,#0f3a3c);--line:light-dark(#b9d6d2,#22504f);--sea:light-dark(#0b5d5e,#0a4547)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif}
+h1,h2{font-family:"Londrina Solid",Impact,sans-serif;font-weight:900;line-height:1.05;margin:0}h1{font-size:clamp(34px,5vw,56px)}h2{font-size:clamp(25px,2.6vw,32px);font-weight:400}
+p{margin:.4em 0;max-width:62ch}a{color:inherit}.in{max-width:1240px;margin:auto;padding:0 max(4vw,16px)}button{font:inherit;color:inherit;cursor:pointer}[hidden]{display:none!important}
+header{background:var(--sea);color:#fff;padding:clamp(20px,3vw,36px) 0}header .in{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;justify-content:space-between}
+#cont{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 18px 8px 10px;border-radius:12px;background:#ff5a3c;color:#210500;text-decoration:none;font-weight:700}#cont small{display:block;font-weight:400;font-size:15px}
+main.in{padding-block:clamp(18px,2.6vw,34px) 10px}section{margin-bottom:clamp(20px,2.6vw,34px)}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;margin-top:10px}@media(max-width:760px){.sides{grid-template-columns:1fr}}
+.sides b{display:block;color:var(--mute);font-weight:600;margin-bottom:6px}.row{display:flex;flex-wrap:wrap;gap:8px}
+.c{min-height:48px;padding:0 16px;border:2px solid var(--line);border-radius:10px;background:none;font-weight:600;display:inline-flex;align-items:center;gap:10px}
+.c:hover{border-color:var(--ink)}.c[aria-pressed=true]{background:#1f7d7c;border-color:#1f7d7c;color:#fff}.c.no{opacity:.42}
+.c:has(.i){padding-left:6px}.i{--s:36px;flex:none;width:var(--s);height:var(--s);border-radius:7px;background:url(guide/icons/choose.webp) calc(var(--x)*-1*var(--s)) calc(var(--y)*-1*var(--s))/calc(10*var(--s)) calc(var(--rows)*var(--s))}
+#cl{margin-top:10px}#b{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;margin-top:12px}
+#b a{display:grid;grid-template-columns:56px 1fr;gap:4px 16px;padding:16px;border:2px solid var(--line);border-radius:14px;text-decoration:none;align-content:start}#b a:hover{background:var(--wash);border-color:#1f7d7c}
+#b .i{--s:56px;grid-row:1/4}#b strong{font:400 25px/1.1 "Londrina Solid",Impact,sans-serif}#b span{font-size:15px;color:var(--mute)}#b em{font-style:normal;font-weight:700;font-size:14px;color:light-dark(#c9341a,#ff8468)}
+.hint{color:var(--mute)}:focus-visible{outline:3px solid #ff8468;outline-offset:3px}footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--mute);font-size:15px}
 </style></head><body>
-<header><div class="in"><h1>WoW Forever leveling guides</h1><p>Routes from level 1 to 60, one step at a time, with maps, gear and talents. Free to use, on your phone or next to the game.</p></div></header>
-<section class="g"><div class="in"><div class="box"><h2>Troll Spirit Warrior</h2><p>Horde, 1 to 60. A Warrior that heals through Spirit, so you rarely stop to eat. Play it alone or in a group of three, with or without dungeons.</p>
-<div class="b"><a href="spirit-warrior/">Open the guide</a><a href="spirit-warrior/planner.html">Full planner</a></div></div></div></section>
-<footer><div class="in"><p>The guide shows one step at a time and fits on one screen. The planner has everything on one long page: every item with its reasons, zone maps and a search. Your progress is saved in your own browser.</p>
+<header><div class="in"><div><h1>WoW Forever leveling guides</h1><p>From level 1 to 60, one step at a time. Choose who you play and get your own route, maps, weapons and talents.</p></div><a id="cont" hidden></a></div></header>
+<main class="in"><section><h2 id="hr">Race</h2><div class="sides" role="group" aria-labelledby="hr"><div><b>Horde</b><div class="row" id="rH"></div></div><div><b>Alliance</b><div class="row" id="rA"></div></div></div></section>
+<section><h2 id="hc">Class</h2><div class="row" id="cl" role="group" aria-labelledby="hc"></div></section>
+<section aria-live="polite"><h2 id="ht">Specialisation</h2><div id="b"></div></section></main>
+<footer><div class="in"><p>Every route comes in four versions: alone or in a group of three, with or without dungeons. You switch in the guide. Your progress stays in your own browser.</p>
+<p>The Troll Spirit Warrior also has a <a href="spirit-warrior/planner.html">full planner</a> on one long page, with every item and the reasons for it.</p>
 <p>Found a mistake? <a href="https://github.com/FridgeboyAI/WoW-Leveling-Guides/issues">Report it on GitHub</a>. Quest data comes from Questie. See the <a href="https://github.com/FridgeboyAI/WoW-Leveling-Guides#credits">credits</a>.</p>
 <p>A fan project, not made or endorsed by Blizzard Entertainment. World of Warcraft and its images belong to Blizzard Entertainment, Inc.</p></div></footer>
-</body></html>
+<script src="guide/list.js"></script>
+<script>
+{const $=i=>document.getElementById(i),cap=s=>s[0]+s.slice(1).toLowerCase(),ic=n=>`<i class="i" style="--x:${n%10};--y:${Math.floor(n/10)};--rows:${SHEET_ROWS}"></i>`;
+const get=k=>{try{return localStorage.getItem(k)}catch(e){}};let r='',c='';
+const th=get('guide-theme');if(th)document.documentElement.dataset.theme=th;
+try{const l=JSON.parse(get('guide-last')||(get('spirit-one')?'{"id":"troll-warrior-spirit"}':'null')),R=l&&RACES.find(x=>l.id.startsWith(x.id+'-')),B=R&&buildOf(l.id.slice(R.id.length+1));
+ if(B){r=R.id;c=B.cls;$('cont').hidden=false;$('cont').href='guide/#'+l.id;$('cont').innerHTML=`${ic(B.ic)}<span>Continue: ${fullName(R,B)}${l.lv?`<small>Level ${l.lv}</small>`:''}</span>`}}catch(e){}
+const ok=(x,y)=>!x||!y||raceOf(x).cls.includes(y);
+function draw(){for(const f of 'HA')$('r'+f).innerHTML=RACES.filter(x=>x.f==f).map(x=>`<button class="c${ok(x.id,c)?'':' no'}" data-r="${x.id}" aria-pressed="${x.id==r}"${ok(x.id,c)?'':` title="Cannot be a ${cap(c)}"`}>${x.n}</button>`).join('');
+ $('cl').innerHTML=CLASSES.map((x,i)=>`<button class="c${ok(r,x)?'':' no'}" data-c="${x}" aria-pressed="${x==c}"${ok(r,x)?'':` title="Not possible for this race"`}>${ic(i)}${cap(x)}</button>`).join('');
+ const R=r&&raceOf(r);$('b').innerHTML=r&&c?BUILDS.filter(b=>b.cls==c&&fits(R,b)).map(b=>`<a href="guide/#${r}-${b.id}">${ic(b.ic)}<strong>${b.name}</strong><span>${b.trees.split(' / ').map((t,i)=>[+b.points.split('/')[i],t]).filter(t=>t[0]).sort((a,b)=>b[0]-a[0]).map(t=>t.join(' ')).join(', ')}</span><span>${b.look}</span>${b.id=='warrior-spirit'?`<em>Most complete: a gear list for every slot${r=='troll'?'':'. Best as a Troll'}</em>`:''}</a>`).join(''):`<p class="hint">${r?'Now choose a class.':c?'Now choose a race.':'Choose a race and a class first.'}</p>`}
+document.querySelector('main').onclick=e=>{const t=e.target.closest('button');if(!t)return;const k=t.dataset.r?'r':'c',v=t.dataset[k];
+ // a choice that does not go with the other one clears the other one
+ if(k=='r'){r=r==v?'':v;if(!ok(r,c))c=''}else{c=c==v?'':v;if(!ok(r,c))r=''}draw();document.querySelector(`[data-${k}="${v}"]`).focus()};
+draw()}
+</script></body></html>
