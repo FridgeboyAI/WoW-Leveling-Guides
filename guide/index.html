@@ -160,7 +160,7 @@ let ARMS=null,HIDE=new Set(),X={},G=[],U=[],T=[],K=[],Q=[],D=[],B=[],F=[],SL=[],
 let S={lv:1,b:'2',v:'solo',d:'-dungeons',p:-1,g:0,s:0,tab:{},keep:10,got:[]};
 let R=[],whole=false,seen=false,cells=[],PG={},find='',one=false;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),mapName=i=>MN[i]||'Another zone';
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem('guide-last',JSON.stringify({id:hash,lv:S.lv}));S.th&&localStorage.setItem('guide-theme',S.th)}catch(e){}};
+const save=()=>{try{if(R.length&&S.p>=0){const x=step();S.k=[x[0],x[6]||x[1],part()[2]]}localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem('guide-last',JSON.stringify({id:hash,lv:S.lv}));S.th&&localStorage.setItem('guide-theme',S.th)}catch(e){}};
 const part=()=>R[S.p],stop=()=>part()[4][S.g],step=()=>stop()[2][S.s];
 
 // ---- short words for a step
@@ -370,14 +370,23 @@ const route=v=>fetch(`routes/${WHO.f=='H'?'horde':'alliance'}-${v}.json`).then(r
      if(m=t[1].match(/^Make (.*?) your home/))home=m[1];
      return!((m=t[1].match(/^Use your Hearthstone to (.*)$/))&&m[1]!=home)});
     return[g[0],k.length==g[2].length?g[1]:`${k.length} step${k.length==1?'':'s'}`,k]}).filter(g=>g[2].length),l[5]]).filter(l=>l[4].length)});
+// find the saved step again: the route can have changed since the last visit
+const find3=(d,k,at)=>{let b=null;d.forEach((l,p)=>l[4].forEach((g,i)=>g[2].forEach((x,j)=>{if(x[0]==k[0]&&(x[6]||x[1])==k[1]){const e=Math.abs(l[2]-at);if(!b||e<b[3])b=[p,i,j,e]}})));return b};
+const near=(d,at)=>{const i=d.findIndex(l=>l[3]>at);return i<0?d.length-1:i};
+function resume(d,v){const x=d[S.p]?.[4][S.g]?.[2][S.s],k=S.k;
+  if(k){if(x&&x[0]==k[0]&&(x[6]||x[1])==k[1])return go(S.p,S.g,S.s);const f=find3(d,k,k[2]);return f?go(f[0],f[1],f[2]):go(near(d,k[2]))}
+  // saved before December 29: look the place up in the route of that time
+  const p=S.p,g=S.g;go(Math.min(p,d.length-1));
+  fetch(`routes/before/${WHO.f=='H'?'horde':'alliance'}-${v}.json`).then(r=>r.json()).then(o=>{if(v!=S.v+S.d||R!=d)return;const sk=o.skip?.[WHO.db]||[],l=o.legs.filter(l=>l[2]?l[2].includes(WHO.db):!sk.includes(l[0]))[p];if(!l)return go(byLevel());
+    const q=[...l[3].slice(g),...l[3].slice(0,g).reverse()].filter(Boolean);for(const k of q){const f=find3(d,k,l[1]);if(f&&f[3]<3)return go(f[0],f[1],0)}go(near(d,l[1]))}).catch(()=>go(byLevel()))}
 function load(keep){const v=S.v+S.d;route(v).then(d=>{if(v!=S.v+S.d)return;R=d;
    $('ps').innerHTML=d.map((l,i)=>`<option value="${i}">${Math.floor(l[2])}–${Math.ceil(l[3])}  ${esc(l[0])}</option>`).join('');$('scrub').max=d.length-1;
-   if(keep&&S.p>=0)go(S.p,S.g,S.s);else go(byLevel());layout()}).catch(()=>{$('zn').textContent='The route could not be loaded. Reload the page to try again.'})}
+   if(keep&&S.p>=0)resume(d,v);else go(byLevel());layout()}).catch(()=>{$('zn').textContent='The route could not be loaded. Reload the page to try again.'})}
 const lvl=d=>{tree=-1;S.lv=clamp(S.lv+d,1,60);all()};
 $('ld').onclick=()=>lvl(-1);$('lu').onclick=()=>lvl(1);
 $('pp').onclick=()=>go(S.p-1);$('pn').onclick=()=>go(S.p+1);$('ps').onchange=e=>go(+e.target.value);$('scrub').oninput=e=>go(+e.target.value);
 // another route: stay at the same level, not at the same number
-const swap=f=>{const at=part()?.[2];f();const v=S.v+S.d;route(v).then(d=>{if(v!=S.v+S.d)return;const i=d.findIndex(l=>l[3]>(at??S.lv));S.p=i<0?d.length-1:i;S.g=S.s=0;load(true)})};
+const swap=f=>{const at=part()?.[2];f();const v=S.v+S.d;route(v).then(d=>{if(v!=S.v+S.d)return;const i=d.findIndex(l=>l[3]>(at??S.lv));S.p=i<0?d.length-1:i;S.g=S.s=0;const x=d[S.p][4][0][2][0];S.k=[x[0],x[6]||x[1],d[S.p][2]];load(true)})};
 $('ov').onclick=()=>swap(()=>S.v=S.v=='solo'?'group':'solo');$('od').onclick=()=>swap(()=>S.d=S.d?'':'-dungeons');$('ob').onclick=()=>{S.b=S.b=='2'?'s':'2';all()};
 $('zo').onclick=()=>{whole=!whole;draw()};
 $('main').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const c=cells.find(c=>c.e.contains(t));
