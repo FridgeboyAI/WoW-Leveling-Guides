@@ -42,7 +42,7 @@ python3 -m http.server 8000
 
 - `guide/list.js`: races, classes and builds
 - `guide/builds/`: one file per build
-- `guide/armour/`: armour per slot, for each build and route
+- `guide/armour/`: weapons and armour per slot, for each build and route
 - `guide/talents/`: the talent trees of each class
 - `guide/routes/`: eight routes, with the race or class on the steps that need one
 - `maps/`: map pictures by the game's map number
