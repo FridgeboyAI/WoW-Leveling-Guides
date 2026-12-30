@@ -72,6 +72,7 @@ p{margin:0}button,select,input{font:inherit;color:inherit}button{cursor:pointer}
 .ic{--s:24px;flex:none;width:var(--s);height:var(--s);border-radius:4px;background:var(--sheet) calc(var(--x)*-1*var(--s)) calc(var(--y)*-1*var(--s))/calc(10*var(--s)) calc(var(--sr)*var(--s))}
 .top{display:flex;align-items:center}.r{align-items:start}.r>span:first-child{line-height:26px}.r>span.num{line-height:26px}
 .must{flex:none;font-size:13px;font-weight:700;background:#ff5a3c;color:#210500;border-radius:4px;padding:0 6px;margin-left:6px;white-space:nowrap}
+.lk{flex:none;margin-left:6px;padding:1px 6px;border:1px solid currentColor;border-radius:4px;font:700 12px/1.3 Figtree,sans-serif;opacity:.8}
 
 #foc{flex:none;padding:12px 14px 10px;background:var(--wash)}
 #foc .k{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
@@ -179,78 +180,75 @@ const it=n=>chip('i'+(LK[n]||[])[0],n),tal=(n,r)=>chip('t'+n,n,r),en=(sl,n)=>chi
 const must=r=>r=='Must'?'<span class="must" title="Must-have" aria-label="Must-have">Must</span>':'',RK={Must:3,Strong:2,Optional:1};
 let armFind=()=>null;const has=k=>S.got.includes(k),ek=(s,n)=>`enchant ${s}: ${n}`;
 const tick=k=>k?`<button type="button" class="got" data-got="${esc(k)}" aria-pressed="${has(k)}" aria-label="I have ${esc(k)}" title="${has(k)?'You have this. Click to undo':'Mark as acquired'}">${CHECK}</button>`:'';
-// the best two-hander you own and can use: weaker ones are no upgrade any more
-const ownDps=()=>Math.max(0,...WP.filter(w=>has(w[1])&&w[0]<=S.lv).map(w=>w[2]));
-const beaten=n=>{const w=WP.find(w=>w[1]==n);return!!w&&!has(n)&&w[2]<=ownDps()};
 const more=n=>n?`<button type="button" class="more" data-seen="1">${seen?'Hide what you have':`${n} acquired, show`}</button>`:'';
 const row=(a,b,sub,c='',k)=>`<div class="r ${c}"><span>${a}</span><div><div class="${/^<b|^<span|^<button/.test(b)?'top':''}">${b}</div>${sub?`<span class="sub">${sub}</span>`:''}</div>${tick(k)}</div>`;
 const lvrow=(l,b,sub,k)=>`<div class="r lv ${k&&has(k)?'have':''}"><span class="num">${l}</span><div><div class="top">${b}</div>${sub?`<span class="sub">${sub}</span>`:''}</div>${tick(k)}</div>`;
 
 const P={
  route:{t:'Route'},
- gear:{t:'Gear',f(){const L=S.lv,f=[...F].reverse().find(x=>L>=x[0]);
-  return SL.filter(s=>s[0]!='Shield'||S.b=='s').map(([s,z])=>{const c=G.filter(g=>g[2]==s&&g[0]<=L&&g[6]>=L&&(!g[7]||g[7]==S.b)).sort((a,b)=>RK[b[5]]-RK[a[5]]||b[0]-a[0]);
-   const o=c[0]&&!has(c[0][1])&&c.find(x=>has(x[1]));return c[0]?row(s,it(c[0][1])+(has(c[0][1])?'':must(c[0][5])),(o?`You have ${o[1]}. Better: `:'')+c[0][4]+(!o&&c[1]&&!has(c[0][1])?'. Or: '+c[1][1]:'')+`<span class="xt">${c[0][3]}</span>`,'s',c[0][1]):row(s,`<span class="mute">${z&&f&&f[z]?`Boar or Whale, ${f[z]} Spirit`:s=='Weapon'?'Highest damage you can find':s=='Trinkets'?'Nothing needed yet':'Any upgrade'}</span>`,'','s')})}},
- level:{t:'Level',f(){const L=S.lv,b=B.find(x=>L>=x[0]&&L<=x[1]),t=T.find(x=>L>=x[0]&&L<=x[1]),u=t&&T[T.indexOf(t)+1],k=[...K].reverse().find(x=>x[0]<=L),ds=D.filter(x=>x[0]<=L&&x[0]>L-8);
+ gear:{t:'Gear'},
+ level:{t:'Level',f(){const L=S.lv,b=B.find(x=>L>=x[0]&&L<=x[1]),t=T.find(x=>L>=x[0]&&L<=x[1]),u=t&&T[T.indexOf(t)+1],k=[...K].reverse().find(x=>x[0]<=L);
   return[row('Aim',b[3]),t?row('Talent',tal(t[2],L-t[0]+1),`Point ${L-t[0]+1} of ${t[3]}${u?`. Then ${u[2]} from ${u[0]}`:''}`):row('Talent','<span class="mute">Starts at level 10</span>'),
    row('Trained',k[1],`From level ${k[0]}`),...Q.filter(x=>x[0]<=L&&x[0]>L-10).map(x=>row('Class quest',`<b>${x[1]}</b>`,x[2])),
    ...["Troll's Blood",'Food','Spirit elixir','Scroll','Extra'].map(c=>[...U].reverse().find(x=>x[3]==c&&x[0]<=L)).filter(Boolean).map(x=>row(x[3]=='Food'?'Eat':x[3]=='Scroll'?'Read':'Drink',it(x[1]),x[2])),
-   ...(ds.length?[row('Dungeons',ds.map(x=>x[1]).join(', '))]:[])]}},
- ahead:{t:'Ahead',f(){const L=S.lv,E=[...G.filter(g=>!g[7]||g[7]==S.b).map(g=>[g[0],it(g[1])+must(g[5]),`${g[2]}. ${g[4]}`,g[1]]),...Q.map(x=>[x[0],`<b>${x[1]}</b>`,'Class quest. '+x[2]]),...K.map(x=>[x[0],`<b>${x[1]}</b>`,'Learn from the trainer']),...D.map(x=>[x[0],`<b>${x[1]}</b>`,'Dungeon']),
-   ...U.filter(x=>/Blood$/.test(x[3])).map(x=>[x[0],it(x[1]),x[2]])];
-  const a=E.filter(e=>e[0]>L&&e[0]<=L+10&&!(e[3]&&beaten(e[3]))).sort((a,b)=>a[0]-b[0]),h=a.filter(e=>e[3]&&has(e[3])).length,n=a.filter(e=>seen||!e[3]||!has(e[3]));return[...(n.length?n.map(e=>lvrow(...e)):[row('','Nothing left to plan for. Farm the level 60 pieces.')]),...(h?[more(h)]:[])]}},
- upg:{t:'Upgrades',f(){const L=S.lv,k=S.keep,show=w=>(seen||!has(w[1]))&&!beaten(w[1]);
-  const c=WP.filter(w=>w[0]<=L&&w[5]>L),n=WP.filter(w=>w[0]>L),wp=S.b=='2'?[...c.filter(show).map(w=>lvrow(w[0],it(w[1]),`Now, until about ${w[5]}. ${w[4]}`,w[1])),...n.filter(show).slice(0,3).map(w=>lvrow(w[0],it(w[1]),(w[10]<=L?'Prepare now: ':`From ${w[10]}: `)+w[7],w[1]))]:[];
-  const sl=[['two-hander','Two-hander'],['weapon','Weapon'],['bracer','Wrist'],['boots','Feet'],['shield','Shield'],['chest','Chest'],['cloak','Back'],['gloves','Hands'],['necklace','Neck']].filter(x=>x[0]!=(S.b=='s'?'two-hander':'shield'));
-  // a weapon holds one enchant, so both weapon rows look at the best one you have
-  const own=s=>Math.max(0,...EN.filter(e=>(e[0]==s||/hander|weapon/.test(e[0])&&/hander|weapon/.test(s))&&has(ek(e[0],e[1]))).map(e=>e[5]));
-  const er=([s,t],b)=>row(t,en(s,b[1]),`${b[2]}. Materials about ${b[3].toFixed(2)} gold`,has(ek(s,b[1]))?'have':'',ek(s,b[1]));
-  const es=sl.flatMap(x=>{const a=EN.filter(e=>e[0]==x[0]&&e[1]!='Fiery Weapon'),b=a.filter(e=>e[4]<=k&&e[5]>own(x[0])).sort((p,q)=>q[5]-p[5])[0];return[...(seen?a.filter(e=>has(ek(x[0],e[1]))):[]),...(b?[b]:[])].map(b=>er(x,b))});
-  const h=[...c,...n].filter(w=>S.b=='2'&&has(w[1])).length+sl.reduce((t,x)=>t+EN.filter(e=>e[0]==x[0]&&has(ek(x[0],e[1]))).length,0);
-  return[...(S.b=='2'?['<div class="r h">Two-handers</div>',...(wp.length?wp:[row('','You have the best one for now.')])]:[]),
-   `<div class="r h">Enchants, if you keep the item 10 levels</div>`,...(es.length?es:[row('','Nothing better within your gold limit.')]),...(h?[more(h)]:[])]}},
+   ...nextRun()]}},
+ ahead:{t:'Ahead'},
+ upg:{t:'Upgrades'},
  stops:{t:'Stops',f(){if(!R.length)return[];const q=find.trim().toLowerCase();
   if(q.length>1){const h=[];R.forEach((l,p)=>l[4].forEach((g,i)=>g[2].forEach((s,j)=>{if(s[1].toLowerCase().includes(q))h.push([p,i,j,s,l])})));
    return h.length?h.slice(0,60).map(([p,i,j,s,l])=>`<button class="sp" data-go="${p},${i},${j}"><span class="g k-${s[0]}">${KIND[s[0]][0]}</span><span><b>${esc(brief(s).n)}</b><span class="sub">${esc(l[0])}, level ${Math.floor(l[2])}</span></span></button>`):[row('','Nothing found in this route.')]}
   return part()[4].map((g,i)=>`<button class="sp ${i==S.g?'on':i<S.g?'past':''}" data-go="${S.p},${i},0"><span class="num">${i+1}</span><span><b>${esc(g[0])}</b><span class="sub">${esc(g[1])}</span></span></button>`)}}
 };
-// ---- the other builds have weapons, talents, spells and class quests, but no list of armour per slot yet
-if(!FULL){
- const nm=g=>g.n.replace(/ \((wand|off hand)\)$/,''),kind=g=>/\(wand\)$/.test(g.n)?'Wand':/\(off hand\)$/.test(g.n)?'Off hand':/beast|marks/.test(BD.id)?'Ranged':'Weapon';
- const wi=g=>chip('i'+g.i,nm(g))+(g.must&&!has(nm(g))?must('Must'):''),wt=g=>[g.s,g.d&&g.d+' damage per second',g.w].filter(Boolean).join('. ');
- const mine=k=>W.filter(g=>kind(g)==k),own=k=>mine(k).filter(g=>has(nm(g))&&g.l<=S.lv),dps=g=>+g.d||0;
- // no upgrade any more: you own one that hits harder, or a later one when the damage is not known
- const old=g=>!has(nm(g))&&own(kind(g)).some(o=>dps(o)&&dps(g)?dps(o)>=dps(g):o.l>=g.l);
- const kinds=()=>[...new Set(W.map(kind))].sort((a,b)=>['Ranged','Weapon','Off hand','Wand'].indexOf(a)-['Ranged','Weapon','Off hand','Wand'].indexOf(b));
- const now=k=>mine(k).filter(g=>g.l<=S.lv&&g.u>=S.lv).sort((a,b)=>b.l-a.l),next=k=>mine(k).filter(g=>g.l>S.lv).sort((a,b)=>a.l-b.l);
- const ARM={WARRIOR:'Mail, and plate from 40',PALADIN:'Mail, and plate from 40',HUNTER:'Leather, and mail from 40',SHAMAN:'Leather, and mail from 40',ROGUE:'Leather',DRUID:'Leather'}[BD.cls]||'Cloth';
- // armour: [id, from level, until, source, reason, points, quest] per slot, for the route that is on
- const SLOTS=['Head','Neck','Shoulder','Back','Chest','Wrist','Hands','Waist','Legs','Feet','Ring 1','Ring 2'],KIND={w:'',d:'If it drops. '};
- const arm=s=>{const l=ARMS.lists[(WHO.f=='H'?'horde':'alliance')+(S.v=='group'?'-group':'')+(S.d||'')]?.[s]||{};return['w','d','b'].flatMap(k=>(l[k]||[]).filter(e=>!(e[6]&&HIDE.has(e[6]))).map(e=>({s,k,i:'i'+e[0],n:ARMS.TIP['i'+e[0]].n,st:ARMS.TIP['i'+e[0]].s,l:e[1],u:e[2],w:ARMS.txt[e[3]],y:ARMS.txt[e[4]],p:e[5]})))};
- const best=a=>a.reduce((x,y)=>!x||y.p>x.p?y:x,null),mineA=s=>best(arm(s).filter(e=>e.l<=S.lv&&has(e.n))),better=e=>{const m=mineA(e.s);return!m||e.p>m.p};
- const cap=e=>Math.max(1,(e.u-e.l+1)/2),at=e=>`${e.k=='b'?`Up to ${cap(e)} gold. `:KIND[e.k]}${esc(e.st)}. ${esc(e.w)}`,ac=e=>chip(e.i,esc(e.n));
- armFind=n=>{for(const s of SLOTS){const e=arm(s).filter(e=>e.n==n);if(e.length)return e.find(e=>e.l<=S.lv&&e.u>=S.lv)||e[0]}};
- const slotRow=s=>{const a=arm(s).filter(e=>e.l<=S.lv&&e.u>=S.lv),m=mineA(s),c=a.filter(e=>!has(e.n)&&better(e)),x=c.find(e=>e.k=='w')||c.find(e=>e.k=='b'),d=c.find(e=>e.k=='d'&&(!x||e.p>x.p)),lab=s.replace(' 1','').replace('Ring 2','Ring');
-  const more=d?`${x||m?'Better, if':'If'} it drops: ${esc(d.n)}, ${esc(d.w)}`:'';
-  if(x)return row(lab,ac(x),at(x)+(more?`. ${more}`:''),'',x.n);
-  if(m)return row(lab,ac(m),esc(m.st)+(more?`. ${more}`:''),'',m.n);
-  if(d)return row(lab,ac(d),at(d),'',d.n);
-  const nx=arm(s).filter(e=>e.l>S.lv).sort((a,b)=>a.l-b.l)[0];
-  return row(lab,S.lv<14&&!/Chest|Legs|Feet|Hands|Waist|Wrist|Back/.test(s)?'<span class="mute">Nothing yet</span>':`<span class="mute">${S.lv<12?'Any upgrade':`A green ${esc(ARMS.greens[0])}`}</span>`,nx?`Then ${esc(nx.n)} at level ${nx.l}`:'')};
- const tipNow=a=>a.filter(t=>t[0]<=S.lv&&t[1]>=S.lv);
- P.gear.f=()=>[...kinds().map(k=>{const c=now(k),o=c.find(g=>has(nm(g))),g=o||c[0];return g?row(k,wi(g),wt(g)+(c[1]&&!o?`. Or: ${nm(c[1])}`:''),'',nm(g)):row(k,'<span class="mute">The best one you can find</span>','')}),
-  ...kinds().map(k=>next(k)[0]).filter(Boolean).sort((a,b)=>a.l-b.l).slice(0,2).map(g=>row('Level '+g.l,wi(g),wt(g),'',nm(g))),
-  row('Look for',`<b style="font-weight:600">${esc(X.look.split(/(?<=\.) /)[0])}</b>`,esc(X.look.split(/(?<=\.) /).slice(1).join(' '))),row('Armour',`<b style="font-weight:600">${ARM}</b>`,`Greens from the Auction House: ${ARMS.greens.map(g=>`"${esc(g)}"`).join(', ')}`),...SLOTS.map(slotRow)];
+// ---- gear: a list per slot for the route that is on.
+// w = reward of a quest on the route, b = Auction House or vendor, e = class quest or a quest inside a dungeon of the route, d = boss drop on the route, o = not on the route
+const RKEY=()=>(typeof WHO=='object'&&WHO.f=='A'?'alliance':'horde')+(S.v=='group'?'-group':'')+(S.d||'');
+const SET={'Two-hander':'2','One-hander':'s','Shield':'s'},ARMOUR=/Head|Neck|Shoulder|Back|Chest|Wrist|Hands|Waist|Legs|Feet|Ring|Trinket/;
+const slotsOn=()=>ARMS.slots.filter(s=>!SET[s]||SET[s]==S.b),lab=s=>s.replace(/ [12]$/,'').replace(/^(Two|One)-hander$/,'Weapon');
+const arm=s=>{const l=ARMS.lists[RKEY()]?.[s]||{};return['w','b','e','d','o'].flatMap(k=>(l[k]||[]).filter(e=>!(e[6]&&typeof HIDE=='object'&&HIDE.has(e[6]))).map(e=>({s,k,i:'i'+e[0],n:ARMS.TIP['i'+e[0]].n,st:ARMS.TIP['i'+e[0]].s,l:e[1],u:e[2],w:ARMS.txt[e[3]],y:ARMS.txt[e[4]],p:e[5],m:e[7],en:e[8]})))};
+const best=a=>a.reduce((x,y)=>!x||y.p>x.p?y:x,null),mineA=s=>best(arm(s).filter(e=>e.l<=S.lv&&has(e.n))),better=e=>{const m=mineA(e.s);return!m||e.p>m.p};
+const upTo=e=>(e.y.match(/up to ([\d.]+) gold/)||[])[1],ac=e=>chip(e.i,esc(e.n))+(e.m&&!has(e.n)?must('Must'):'')+(has(e.n)?'':e.k=='d'?'<span class="lk" title="Only if it drops: a boss in a dungeon on your route">Drop</span>':e.k=='e'?'<span class="lk" title="Not a step of your route, but worth it">Extra</span>':'');
+const gat=e=>`${e.k=='d'?'If it drops: ':e.k=='e'&&!/^Class/.test(e.w)?'Extra quest: ':''}${esc(e.k=='e'?e.w.replace(/^Quest: /,''):e.w)}${e.k=='b'&&upTo(e)?`, up to ${upTo(e)} gold`:''}. ${esc(e.st)}`;
+armFind=n=>{const f=slotsOn().concat(ARMS.slots).flatMap(arm).filter(e=>e.n==n);return f.find(e=>e.l<=S.lv&&e.u>=S.lv)||f[0]};
+const slotRow=s=>{const m=mineA(s),c=arm(s).filter(e=>e.k!='o'&&e.l<=S.lv&&e.u>=S.lv&&!has(e.n)&&better(e)),x=best(c.filter(e=>/[wb]/.test(e.k))),free=x&&x.k=='b'&&best(c.filter(e=>e.k=='w')),d=best(c.filter(e=>/[de]/.test(e.k)&&(!x||e.p>x.p)));
+  const more=(free?`. Free: ${esc(free.n)}`:'')+(d?`. ${x||m?'Better, if':'If'} ${d.k=='d'?'it drops':'you do the quest'}: ${esc(d.n)}, ${esc(d.w)}`:'');
+  if(x)return row(lab(s),ac(x),gat(x)+more,'',x.n);
+  if(m)return row(lab(s),ac(m),esc(m.st)+more,'',m.n);
+  if(d)return row(lab(s),ac(d),gat(d),'',d.n);
+  const nx=arm(s).filter(e=>/[wb]/.test(e.k)&&e.l>S.lv).sort((a,b)=>a.l-b.l)[0],z=FULL&&SL.find(q=>q[0]==lab(s))?.[1],f=z&&[...F].reverse().find(q=>S.lv>=q[0]);
+  return row(lab(s),`<span class="mute">${!ARMOUR.test(s)?(/Shield/.test(s)?'Any shield':'The best one you can find'):S.lv<14&&!/Chest|Legs|Feet|Hands|Waist|Wrist|Back/.test(s)?'Nothing yet':f&&f[z]?`Boar or Whale, ${f[z]} Spirit`:S.lv<12?'Any upgrade':/Trinket/.test(s)?'Nothing needed yet':`A green ${esc(ARMS.greens[0])}`}</span>`,nx?`Then ${esc(nx.n)} at level ${nx.l}`:'')};
+const soon=()=>slotsOn().flatMap(arm).filter(e=>e.k!='o'&&e.l>S.lv&&e.l<=S.lv+10&&(has(e.n)||better(e))),PRE={w:'',b:'',d:'',e:''};
+const runs=()=>(ARMS.dun[RKEY()]||[]),nextRun=()=>{const d=runs().find(x=>x[0]>=S.lv);return d?[row('Dungeon',`<b>${esc(d[1])}</b>`,`On your route at level ${d[0]}`)]:[]};
+const aheadGear=()=>soon().map(e=>[e.l,ac(e),`${lab(e.s)}. ${gat(e)}`,e.n]);
+const weaponRows=()=>{const L=S.lv,a=slotsOn().filter(s=>!ARMOUR.test(s)).flatMap(arm).filter(e=>e.k!='o'&&(seen||!has(e.n))&&(has(e.n)||better(e))),c=a.filter(e=>e.l<=L&&e.u>=L).sort((x,y)=>y.p-x.p),n=a.filter(e=>e.l>L&&/[wbe]/.test(e.k)).sort((x,y)=>x.l-y.l).slice(0,3);
+  return[...c.map(e=>lvrow(e.l,ac(e),`Now, until about ${e.u}. ${gat(e)}`,e.n)),...n.map(e=>lvrow(e.l,ac(e),`${lab(e.s)=='Weapon'?'':lab(e.s)+'. '}${gat(e)}`,e.n))]};
+const weaponEnchants=()=>slotsOn().filter(s=>!ARMOUR.test(s)).flatMap(s=>{const m=mineA(s),e=m?.en?m:best(arm(s).filter(e=>/[wbe]/.test(e.k)&&e.en&&e.l<=S.lv+3&&e.u>=S.lv));if(!e)return[];const k=`Enchant ${e.n}: ${e.en[0]}`;return seen||!has(k)?[lvrow(e.l,`<b>${esc(e.n)}: ${esc(e.en[0])}</b>`,`${esc(e.en[1])}. Materials about ${e.en[2]} gold`,k)]:[]});
+const optional=()=>{const a=slotsOn().flatMap(arm).filter(e=>e.k=='o'&&e.u>=S.lv&&e.l<=S.lv+5&&!has(e.n)&&better(e)).sort((x,y)=>x.l-y.l);
+  return a.length?['<div class="r h">Optional: not on your route</div>',...a.map(e=>{const t=e.y.match(/about (\d+) minutes more/);return lvrow(e.l,ac(e),`${lab(e.s)}. ${esc(e.w)}. ${t?`Costs about ${t[1]} minutes per run`:esc(e.y.replace(/^.*?level\.\s*/,''))}`,e.n)})]:[]};
+const ownedNow=()=>slotsOn().filter(s=>!ARMOUR.test(s)).flatMap(arm).filter(e=>e.u>=S.lv&&has(e.n)).length;
+if(FULL){
+ P.gear.f=()=>slotsOn().map(slotRow);
+ P.ahead.f=()=>{const L=S.lv,E=[...aheadGear(),...Q.map(x=>[x[0],`<b>${x[1]}</b>`,'Class quest. '+x[2]]),...K.map(x=>[x[0],`<b>${x[1]}</b>`,'Learn from the trainer']),...runs().map(x=>[x[0],`<b>${x[1]}</b>`,'Dungeon on your route']),...U.filter(x=>/Blood$/.test(x[3])).map(x=>[x[0],it(x[1]),x[2]])];
+  const a=E.filter(e=>e[0]>L&&e[0]<=L+10).sort((a,b)=>a[0]-b[0]),h=a.filter(e=>e[3]&&has(e[3])).length,n=a.filter(e=>seen||!e[3]||!has(e[3]));return[...(n.length?n.map(e=>lvrow(...e)):[row('','Nothing left to plan for. Farm the level 60 pieces.')]),...(h?[more(h)]:[])]};
+ P.upg.f=()=>{const k=S.keep,wp=weaponRows();
+  const sl=[['two-hander','Two-hander'],['weapon','Weapon'],['bracer','Wrist'],['boots','Feet'],['shield','Shield'],['chest','Chest'],['cloak','Back'],['gloves','Hands'],['necklace','Neck']].filter(x=>x[0]!=(S.b=='s'?'two-hander':'shield'));
+  // a weapon holds one enchant, so both weapon rows look at the best one you have
+  const own=s=>Math.max(0,...EN.filter(e=>(e[0]==s||/hander|weapon/.test(e[0])&&/hander|weapon/.test(s))&&has(ek(e[0],e[1]))).map(e=>e[5]));
+  const er=([s,t],b)=>row(t,en(s,b[1]),`${b[2]}. Materials about ${b[3].toFixed(2)} gold`,has(ek(s,b[1]))?'have':'',ek(s,b[1]));
+  const es=sl.flatMap(x=>{const a=EN.filter(e=>e[0]==x[0]&&e[1]!='Fiery Weapon'),b=a.filter(e=>e[4]<=k&&e[5]>own(x[0])).sort((p,q)=>q[5]-p[5])[0];return[...(seen?a.filter(e=>has(ek(x[0],e[1]))):[]),...(b?[b]:[])].map(b=>er(x,b))});
+  const h=ownedNow()+sl.reduce((t,x)=>t+EN.filter(e=>e[0]==x[0]&&has(ek(x[0],e[1]))).length,0);
+  return[`<div class="r h">${S.b=='2'?'Two-handers':'Weapon and shield'}</div>`,...(wp.length?wp:[row('','You have the best one for now.')]),`<div class="r h">Enchants, if you keep the item 10 levels</div>`,...(es.length?es:[row('','Nothing better within your gold limit.')]),...optional(),...(h?[more(h)]:[])]};
+}else{
+ const ARM={WARRIOR:'Mail, and plate from 40',PALADIN:'Mail, and plate from 40',HUNTER:'Leather, and mail from 40',SHAMAN:'Leather, and mail from 40',ROGUE:'Leather',DRUID:'Leather'}[BD.cls]||'Cloth',tipNow=a=>a.filter(t=>t[0]<=S.lv&&t[1]>=S.lv);
+ P.gear.f=()=>[...slotsOn().filter(s=>!ARMOUR.test(s)).map(slotRow),row('Look for',`<b style="font-weight:600">${esc(X.look.split(/(?<=\.) /)[0])}</b>`,esc(X.look.split(/(?<=\.) /).slice(1).join(' '))),row('Armour',`<b style="font-weight:600">${ARM}</b>`,`Greens from the Auction House: ${ARMS.greens.map(g=>`"${esc(g)}"`).join(', ')}`),...slotsOn().filter(s=>ARMOUR.test(s)).map(slotRow)];
  P.level.f=()=>{const L=S.lv,t=T.find(x=>L>=x[0]&&L<=x[1]),u=t&&T[T.indexOf(t)+1],k=Math.max(...X.skills.filter(x=>x[0]<=L).map(x=>x[0]));
   return[...tipNow(X.tips).map(t=>row('Play',`<b>${esc(t[2])}</b>`,esc(t[3]))),t?row('Talent',tal(t[2],L-t[0]+1),`Point ${L-t[0]+1} of ${t[3]}${u?`. Then ${u[2]} from ${u[0]}`:''}`):row('Talent','<span class="mute">Starts at level 10</span>'),
-   row('Spells',X.skills.filter(x=>x[0]==k).map(x=>x[2]?`<b>${esc(x[1])}</b>`:esc(x[1])).join(', '),`New at level ${k}`),...Q.filter(x=>x.l<=L&&x.l>L-8).slice(-3).map(x=>row('Class quest',`<b>${esc(x.t)}</b>`,esc(cq(x)))),...tipNow(X.ctips).map(t=>row('Tip',`<b>${esc(t[2])}</b>`,esc(t[3])))]};
+   row('Spells',X.skills.filter(x=>x[0]==k).map(x=>x[2]?`<b>${esc(x[1])}</b>`:esc(x[1])).join(', '),`New at level ${k}`),...Q.filter(x=>x.l<=L&&x.l>L-8).slice(-3).map(x=>row('Class quest',`<b>${esc(x.t)}</b>`,esc(cq(x)))),...nextRun(),...tipNow(X.ctips).map(t=>row('Tip',`<b>${esc(t[2])}</b>`,esc(t[3])))]};
  const cq=x=>[x.p&&x.p!=x.t?x.p:'',[x.w,x.z].filter(Boolean).join(', '),x.n>1?x.n+' quests':''].filter(Boolean).join('. ');
  P.ahead.f=()=>{const L=S.lv,by={};X.skills.forEach(x=>(by[x[0]]??=[]).push(x));
-  const E=[...W.map(g=>[g.l,wi(g),wt(g),nm(g),old(g)]),...SLOTS.flatMap(s=>arm(s)).map(e=>[e.l,ac(e),`${e.s.replace(/ \d/,'')}. ${at(e)}`,e.n,!has(e.n)&&!better(e)]),...Q.map(x=>[x.l,`<b>${esc(x.t)}</b>`,'Class quest. '+esc(cq(x))]),...Object.entries(by).map(([l,x])=>[+l,`<span>${x.map(x=>x[2]?`<b>${esc(x[1])}</b>`:esc(x[1])).join(', ')}</span>`,'New spells']),...T.filter(t=>t[0]>10).map(t=>[t[0],tal(t[2],1),`Talent, ${t[3]} point${t[3]>1?'s':''}`]),...D.map(x=>[x[0],`<b>${x[1]}</b>`,'Dungeon'])];
-  const a=E.filter(e=>e[0]>L&&e[0]<=L+10&&!e[4]).sort((a,b)=>a[0]-b[0]),h=a.filter(e=>e[3]&&has(e[3])).length,n=a.filter(e=>seen||!e[3]||!has(e[3]));return[...(n.length?n.map(e=>lvrow(...e.slice(0,4))):[row('','Nothing left to plan for.')]),...(h?[more(h)]:[])]};
- P.upg.f=()=>{const L=S.lv,show=g=>(seen||!has(nm(g)))&&!old(g),c=W.filter(g=>g.l<=L&&g.u>=L).filter(show),n=kinds().flatMap(k=>next(k).filter(show).slice(0,2)).sort((a,b)=>a.l-b.l),w=[...c.map(g=>lvrow(g.l,wi(g),`Now, until about ${g.u}. ${wt(g)}`,nm(g))),...n.map(g=>lvrow(g.l,wi(g),wt(g),nm(g)))];
-  const e=X.ench.filter(x=>x[0]<=L+5&&x[1]>=L).map(x=>lvrow(x[0],`<b>${esc(x[2].replace(/^Enchant /,''))}</b>`,esc(x[3]),x[2])),h=W.filter(g=>g.u>=L&&has(nm(g))).length;
-  return['<div class="r h">Weapons</div>',...(w.length?w:[row('','You have the best one for now.')]),'<div class="r h">Enchants</div>',...(e.length?e:[row('','None are worth the gold yet.')]),...(h?[more(h)]:[])]};
+  const E=[...aheadGear(),...Q.map(x=>[x.l,`<b>${esc(x.t)}</b>`,'Class quest. '+esc(cq(x))]),...Object.entries(by).map(([l,x])=>[+l,`<span>${x.map(x=>x[2]?`<b>${esc(x[1])}</b>`:esc(x[1])).join(', ')}</span>`,'New spells']),...T.filter(t=>t[0]>10).map(t=>[t[0],tal(t[2],1),`Talent, ${t[3]} point${t[3]>1?'s':''}`]),...runs().map(x=>[x[0],`<b>${x[1]}</b>`,'Dungeon on your route'])];
+  const a=E.filter(e=>e[0]>L&&e[0]<=L+10).sort((a,b)=>a[0]-b[0]),h=a.filter(e=>e[3]&&has(e[3])).length,n=a.filter(e=>seen||!e[3]||!has(e[3]));return[...(n.length?n.map(e=>lvrow(...e)):[row('','Nothing left to plan for.')]),...(h?[more(h)]:[])]};
+ P.upg.f=()=>{const L=S.lv,w=weaponRows(),e=[...weaponEnchants(),...X.ench.filter(x=>!x[4]&&x[0]<=L+5&&x[1]>=L).map(x=>lvrow(x[0],`<b>${esc(x[2].replace(/^Enchant /,''))}</b>`,esc(x[3]),x[2]))],h=ownedNow();
+  return['<div class="r h">Weapons</div>',...(w.length?w:[row('','You have the best one for now.')]),'<div class="r h">Enchants</div>',...(e.length?e:[row('','None are worth the gold yet.')]),...optional(),...(h?[more(h)]:[])]};
 }
 // ---- talents: the points of this build, up to the level on the page
 let TR=null,tree=-1;const RANK=L=>{const o={};for(const t of T)if(L>=t[0])o[t[2]]=(o[t[2]]||0)+Math.min(L,t[1])-t[0]+1;return o};
@@ -406,21 +404,21 @@ addEventListener('keydown',e=>{if(e.key=='Escape')hide();if(/INPUT|SELECT/.test(
 
 // ---- item cards: mouse, keyboard or tap
 const card=$('card');let cur=null;const hide=()=>{card.hidden=true;cur=null};
-const show=b=>{if(cur==b)return;const o=TIP[b.dataset.t];if(!o)return hide();cur=b;const r=+b.dataset.r||1,n=b.dataset.n,k=LK[n],a=k&&AHP[k[0]],g=G.find(x=>x[1]==n),an=armFind(n),wn=W.find(x=>x.n.replace(/ \((wand|off hand)\)$/,'')==n);
+const show=b=>{if(cur==b)return;const o=TIP[b.dataset.t];if(!o)return hide();cur=b;const r=+b.dataset.r||1,n=b.dataset.n,k=LK[n],a=k&&AHP[k[0]],an=armFind(n);
   const L=o.rk?[[`${o.tree} talent`,'y'],...(o.cost?[o.cost]:[]),...(o.req?[`Needs all points in ${o.req}`]:[]),+b.dataset.r?`Rank ${b.dataset.r} of ${o.rk.length}`:`Not learned yet, ${o.rk.length} rank${o.rk.length>1?'s':''}`,[o.rk[Math.max(1,+b.dataset.r)-1],'g1'],...(+b.dataset.r&&+b.dataset.r<o.rk.length?[['Next rank:','m'],[o.rk[+b.dataset.r],'m']]:!+b.dataset.r&&o.rk.length>1?[['Full rank:','m'],[o.rk.at(-1),'m']]:[]),[o.plan,'y']]:o.r?[[`${o.tree} talent`,'y'],`Rank ${r} of ${o.r.length}`,[o.r[r-1],'g1'],...(r<o.r.length?[['Full rank:','m'],[o.r.at(-1),'m']]:[])]:o.l;
   card.innerHTML=`<b class="q${o.q}">${esc(o.n)}</b>${L.map(x=>typeof x=='string'?`<div>${esc(x)}</div>`:`<div class="${x[1]=='g'?'g1':x[1]}"><span>${esc(x[0])}</span>${x[2]?`<span>${esc(x[2])}</span>`:''}</div>`).join('')}`+
-   (an?`<p>${esc(an.w)}. From level ${an.l}${an.u<60?`, replace around ${an.u+1}`:''}</p><p><b>Why:</b> ${esc(an.y)}${TIP[an.i].c?'<br><span class="m">New in Forever: the source is not confirmed in the game yet.</span>':''}</p>`:'')+(wn?`<p>${esc(wn.w)}${wn.u<59?`. Replace around ${wn.u+1}`:''}</p>`:'')+(g?`<p>${esc(g[4])}${g[6]<59?`. Replace around ${g[6]+1}`:''}</p>`:'')+(k?`<p><b>Why:</b> ${k[2]}<br><span class="m">${k[1]=='g'?'Recommended by':'My comparison, from'}: ${k[3].map(i=>SRC[i][0]).join(', ')}</span></p>`:'')+(a?`<p>Auction House on December 25: about ${a[0]}, lowest ${a[1]}</p>`:'');
+   (an?`<p>${esc(an.w)}. ${an.k=='o'?`Good from level ${an.l}`:`From level ${an.l}`}${an.u<60?`, replace around ${an.u+1}`:''}</p><p><b>Why:</b> ${esc(an.y)}${k&&k[1]=='g'?`<br><span class="m">Also recommended by ${k[3].map(i=>SRC[i][0]).join(', ')}</span>`:''}${TIP[an.i].c?'<br><span class="m">New in Forever: the source is not confirmed in the game yet.</span>':''}</p>`:'')+(k&&!an?`<p><b>Why:</b> ${k[2]}<br><span class="m">${k[1]=='g'?'Recommended by':'My comparison, from'}: ${k[3].map(i=>SRC[i][0]).join(', ')}</span></p>`:'')+(a&&!an?`<p>Auction House on December 25: about ${a[0]}, lowest ${a[1]}</p>`:'');
   card.hidden=false;const p=b.getBoundingClientRect(),w=card.offsetWidth,h=card.offsetHeight;card.style.left=clamp(p.left,8,Math.max(8,innerWidth-w-8))+'px';card.style.top=(p.bottom+h+10<innerHeight?p.bottom+6:p.top-h-6>4?p.top-h-6:Math.max(4,innerHeight-h-4))+'px'};
 const at=e=>e.target.closest?.('.tip');
 document.addEventListener('pointerover',e=>{if(e.pointerType!='mouse')return;const b=at(e);b?show(b):hide()});document.addEventListener('focusin',e=>{const b=at(e);b?show(b):hide()});document.addEventListener('click',e=>{const b=at(e);b?show(b):hide()});
 
 const start=d=>{let o=d;if(!o||!o.lv)try{o=JSON.parse(localStorage.getItem(KEY)||FULL&&localStorage.getItem('spirit-one')||'null')}catch(e){}if(o&&o.lv)S={...S,...o,tab:{...o.tab},got:Array.isArray(o.got)?o.got:[]};try{S.th=localStorage.getItem('guide-theme')||S.th}catch(e){}theme();bar();load(true)};
 let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(R.length)layout()},60)});ro.observe($('main'));document.fonts?.ready.then(()=>R.length&&paint());
-const js=u=>fetch(u).then(r=>r.ok?r.json():Promise.reject(u));Promise.all([js(`builds/${BD.id}.json`),FULL?null:js(`armour/${BD.id}.json`),js(`talents/${BD.cls.toLowerCase()}.json`)]).then(([d,a,tr])=>{X=d;ICN=d.ICN;TIP=a?{...a.TIP,...d.TIP}:d.TIP;ARMS=a;T=d.T;TR=tr;const span=n=>T.filter(t=>t[2]==n).map(t=>t[0]==t[1]?t[0]:`${t[0]}–${t[1]}`).join(', ');
+const js=u=>fetch(u).then(r=>r.ok?r.json():Promise.reject(u));Promise.all([js(`builds/${BD.id}.json`),js(`armour/${BD.id}.json`),js(`talents/${BD.cls.toLowerCase()}.json`)]).then(([d,a,tr])=>{X=d;ICN=d.ICN;TIP={...d.TIP,...a.TIP};ARMS=a;T=d.T;TR=tr;const span=n=>T.filter(t=>t[2]==n).map(t=>t[0]==t[1]?t[0]:`${t[0]}–${t[1]}`).join(', ');
   for(const[n,l]of tr)for(const x of l)TIP['T'+x[0]]={n:x[1],q:1,tree:n,rk:x[4],cost:x[6],req:x[5]&&l.find(y=>y[0]==x[5])[1],plan:span(x[1])?`This build: level ${span(x[1])}`:'This build does not take it'};
   document.documentElement.style.cssText+=`;--ts:url(${new URL(`icons/talents-${BD.cls.toLowerCase()}.webp`,location.href)});--tr:${Math.ceil(tr.reduce((a,t)=>a+t[1].length,0)/10)};--sheet:url(${new URL(d.icons,location.href)});--sr:${Math.ceil(d.ICN.length/10)}`;
-  if(FULL)({G,U,K,Q,D,B,F,SL,SRC,LK,ENK,AHP,WP,EN}=d);
-  else{W=d.G.filter(g=>!g.f||g.f==WHO.f);D=DUNGEONS[WHO.f];const homes=RACES.map(r=>r.map);
+  if(FULL)({U,K,Q,B,F,SL,SRC,LK,ENK,AHP,EN}=d);
+  else{const homes=RACES.map(r=>r.map);
    Q=d.cq.filter(c=>(!c.f||c.f==WHO.f)&&(!c.r||c.r.includes(WHO.db))&&!(c.l<10&&homes.includes(c.m)&&c.m!=WHO.map)&&!(c.m==2521&&WHO.map!=2521))}
   start()}).catch(e=>{console.error(e);$('zn').textContent='The guide could not be loaded. Reload the page to try again.'});
 }
